@@ -13,13 +13,11 @@ Every step also works without an AI.
 ## The hackathons
 <!-- made from courses.json by tools/course.py -->
 
-**None of them can be downloaded yet.** A title becomes a link on the day its hackathon is ready.
-
 ### First ten
 
 | Hackathon | What it teaches | What you do | Level | Status |
 |---|---|---|---|---|
-| **Many analysts** | Careful people who ask one question of one table can get different answers; a plan written first keeps you from picking the one you like. | repair a research plan with planted errors, lock it, open the real data, and see your result among 32 analyses | beginner; R; 2 to 2½ hours | preparing |
+| [Many analysts](https://github.com/giladfeldman/hackathon-many-analysts) | Careful people who ask one question of one table can get different answers; a plan written first keeps you from picking the one you like. | repair a research plan with planted errors, lock it, open the real data, and see your result among 32 analyses | beginner; R; 2 to 2½ hours | available |
 | **Checking published results** | Many errors in published papers can be found with the numbers that the paper itself reports. | recompute reported statistics with free checkers and with an AI, and find out where each of them is wrong | beginner; R | preparing |
 | **Build a simulation** | You understand a statistical idea when you can build a small world in which it happens. | build an interactive simulation of one idea, such as p-hacking or low power, and test it against known answers | beginner; R or a web page | preparing |
 | **Publication bias** | A summary of published studies can be wrong when the missing studies are not missing by chance. | take published meta-analyses apart, apply bias corrections, and see how far the corrections disagree | some statistics; R | preparing |

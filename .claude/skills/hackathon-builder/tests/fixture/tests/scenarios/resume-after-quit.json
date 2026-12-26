@@ -1,0 +1,33 @@
+{
+ "name": "resume-after-quit",
+ "env": {
+  "STUB_SCRIPT": "{hackathon}/ai_sim.py"
+ },
+ "runs": [
+  {
+   "args": [],
+   "answers": [
+    "",
+    "Q"
+   ]
+  },
+  {
+   "args": [],
+   "answers": [
+    "A",
+    "Y",
+    "SPY"
+   ]
+  }
+ ],
+ "expect_status": {
+  "I1": "passed",
+  "A1": "passed",
+  "C1": "passed"
+ },
+ "expect_output": [
+  "Welcome back"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

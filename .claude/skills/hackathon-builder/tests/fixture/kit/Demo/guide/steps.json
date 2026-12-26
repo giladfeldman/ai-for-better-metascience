@@ -1,0 +1,8 @@
+[
+ {"id": "I1", "kind": "info", "title": "Welcome"},
+ {"id": "R1", "kind": "run", "title": "Make the data", "cmd": ["{python}", "tools/make.py"], "verify": ["{python}", "tools/check.py", "made"]},
+ {"id": "A1", "kind": "ai", "title": "Explain the data", "requires": ["R1"], "verify": ["{python}", "tools/check.py", "answer"]},
+ {"id": "C1", "kind": "confirm", "title": "Send the order", "requires": ["A1"], "preview": ["{python}", "tools/order.py", "--preview"], "cmd": ["{python}", "tools/order.py"], "verify": ["{python}", "tools/check.py", "order"]},
+ {"id": "D1", "kind": "run", "title": "Daily step", "daily": true, "optional": true, "blocks_rest": false, "cmd": ["{python}", "tools/daily.py"], "instance": ["{python}", "-c", "print('2026-11-17')"]},
+ {"id": "H1", "kind": "handin", "title": "Make the hand-in"}
+]

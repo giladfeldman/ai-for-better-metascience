@@ -1,0 +1,95 @@
+# Six slides of the Many Analysts hackathon: the worked example of the course slide format (references/slides.md).
+title: "Many analysts: a hackathon about choices in data analysis"
+file: many-analysts-example
+slides:
+  - kind: opening
+    title: One dataset, one question, how many answers?
+    subtitle: "Many analysts: a hackathon about choices in data analysis"
+    picture: {file: dots.png, source: made for this course, licence: AGPL-3.0,
+              alt: "32 dots on a line, one per analysis, spread from a 12 percent gap on the left to a 4 percent gap on the right, in separate clusters."}
+    notes: >
+      Welcome. Today is about one table of numbers and one question. Everyone gets the same data. Ask: if we all analyse it
+      carefully, will we agree? Do not answer it yet. The dots are real results you will meet again at the end.
+  - kind: predict
+    time: 2 min
+    title: Are women professors paid less here?
+    split: 47
+    left:
+      - big: {value: "____ %", size: 88}
+      - text: {text: "less, or more, than men? Write your number now, and how sure you are.", size: 26}
+    right:
+      - picture: {file: people.png, source: made for this course, licence: AGPL-3.0,
+                  alt: "397 dots, one per professor; the first 39 are highlighted for the women.",
+                  caption: "**39 women**, 358 men, one US college, 2008–09"}
+    foot: "Data: Salaries, R package carData"
+    notes: >
+      Give two minutes of silence. Everyone writes one number and one word for how sure they are, before seeing any result.
+      Learning alone: write it in MY-CHOICES.txt. The table is Salaries from the R package carData: one US college,
+      nine-month salaries, 2008-09. Point out the small group: 39 women.
+  - kind: idea
+    title: Should you compare people of the same rank?
+    split: 40
+    left:
+      - lead: {heading: Leave rank out, text: "The whole gap, including pay lost through slower promotion"}
+      - at: 2.2
+        lead: {heading: Hold rank equal, colour: blue, text: "The gap within a rank; slower promotion no longer counts"}
+    right:
+      - diagram:
+          boxes:
+            - {id: sex1, text: Sex, x: 0, y: .9}
+            - {id: pay1, text: Salary, x: 100, y: .9}
+            - {id: rank1, text: Rank, x: 50, y: 0, colour: red}
+            - {id: sex2, text: Sex, x: 0, y: 3.1}
+            - {id: pay2, text: Salary, x: 100, y: 3.1}
+            - {id: rank2, text: Rank, x: 50, y: 2.2, colour: paleblue}
+          arrows:
+            - {from: sex1, to: pay1}
+            - {from: sex1, to: rank1, colour: red}
+            - {from: rank1, to: pay1, colour: red}
+            - {from: sex2, to: pay2}
+    notes: >
+      This is the one idea to take home. If women are promoted more slowly, part of the pay gap runs through rank. Holding
+      rank equal removes that part. Leaving rank out keeps it in. Neither is a mistake: they answer different questions. Ask
+      which question the sentence 'women are paid less' is about. The table does not say why ranks differ.
+  - kind: do
+    time: 10 min, no AI
+    title: Find the planted errors alone, before any AI
+    body:
+      - steps:
+          - [Read, the draft and the code]
+          - [Compare, "plan with code, numbers with data, references with sources"]
+          - [Write, "one problem per line, with your fix, in your review file"]
+    finish: "**Done: 3 problems, each with a fix.**  Stuck? Open the answers folder."
+    notes: >
+      Ten minutes, no AI, on purpose: your own list is what you compare the AI against later. Errors are in the text and in
+      the code. If someone is stuck after five minutes, point to one place: compare the plan with the model line. Anyone may
+      stop here or open the answers folder at any time.
+  - kind: reveal
+    title: "32 analyses: a gap of 4% to 12%"
+    split: 70
+    left:
+      - chart: {type: estimates, series_file: estimates.json, percent: true, min: -25, max: 5, unit: 5,
+                alt: "32 estimates of the pay gap with 95% intervals, sorted. The 16 without rank lie between -12 and -6 percent, the 16 with rank between -5 and -4 percent."}
+    right:
+      - big: {value: 6 of 16, mark: circle, text: intervals exclude zero when rank is left out}
+      - big: {value: 0 of 16, mark: diamond, colour: blue, text: when people of the same rank are compared}
+      - text: {text: "**Where is yours?**", size: 22}
+    foot: "Pay gap, women compared with men; lines are 95% confidence intervals. Our own analyses, not 32 research teams."
+    notes: >
+      Before showing this, ask everyone to look at the number they wrote down. Each dot is one analysis of the same 397
+      people: salary in dollars or on a log scale, with or without discipline, years since PhD, years of service and rank.
+      The lines are 95% confidence intervals. All 32 estimates are negative. Without rank, 6 of 16 intervals leave out zero;
+      with rank, none of 16. These are our own 32 analyses, not 32 research teams.
+  - kind: reflect
+    time: 3 min
+    title: Where was the AI wrong? How did you know?
+    body:
+      - pairs:
+          - [Name one, error it made or missed]
+          - [Say how, "you checked: code, data or source"]
+          - [Decide, what you will do in your next analysis]
+    foot: "Free to use, change and share (AGPL-3.0)  ·  scirenity.com"
+    notes: >
+      Three minutes alone, then compare with a neighbour or with the notes in LEARN.md. Push for the second question: 'it
+      looked wrong' is not a check; opening the code or the source is. Close by asking what they will do differently in
+      their next analysis.

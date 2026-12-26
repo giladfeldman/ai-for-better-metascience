@@ -1,0 +1,30 @@
+{
+ "name": "no-events-is-error",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_MODE": "noevents"
+ },
+ "pre": [
+  [
+   "{python}",
+   "-c",
+   "import pathlib;pathlib.Path('notes/answer.txt').write_text('my own line',encoding='utf-8')"
+  ]
+ ],
+ "answers": [
+  "",
+  "N",
+  "",
+  "SPY"
+ ],
+ "expect_status": {
+  "A1": "passed"
+ },
+ "expect_output": [
+  "gave no answer"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

@@ -1,0 +1,31 @@
+{
+ "name": "silent-ai-stopped",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_MODE": "silent",
+  "GUIDE_SILENT_SEC": "4"
+ },
+ "pre": [
+  [
+   "{python}",
+   "-c",
+   "import pathlib;pathlib.Path('notes/answer.txt').write_text('my own line',encoding='utf-8')"
+  ]
+ ],
+ "answers": [
+  "",
+  "N",
+  "",
+  "SPY"
+ ],
+ "expect_status": {
+  "A1": "passed"
+ },
+ "expect_output": [
+  "no sign of work"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

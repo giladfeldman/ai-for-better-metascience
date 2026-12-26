@@ -1,0 +1,10 @@
+{
+ "name": "{{NAME}}",
+ "version": "{{VERSION}}",
+ "learner_docs": ["LEARN.md", "tasks/before.md", "tasks/after.md", "answers/tasks-key.md"],
+ "sites": ["scirenity.com", "github.com", "opencode.ai", "orcid.org"],
+ "video": "",
+ "not_supported": {},
+ "allow": [],
+ "tests": []
+}

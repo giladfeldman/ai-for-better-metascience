@@ -1,0 +1,23 @@
+name: Suggest a hackathon
+description: A lesson about how science goes wrong or right that people should learn by doing
+title: "Hackathon: "
+labels: [hackathon]
+body:
+  - type: textarea
+    id: lesson
+    attributes: {label: "The lesson in one sentence", description: "What do many people believe that is wrong?"}
+    validations: {required: true}
+  - type: textarea
+    id: do
+    attributes: {label: "What would people do, and what would surprise them?"}
+    validations: {required: true}
+  - type: textarea
+    id: material
+    attributes: {label: "Material", description: "Data, papers or tools that everybody may use for free. Where are they, and under which licence?"}
+  - type: checkboxes
+    id: help
+    attributes:
+      label: "Would you like to help?"
+      options:
+        - label: I can help to build it
+        - label: I can try it in a class

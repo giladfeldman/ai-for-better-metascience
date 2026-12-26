@@ -1,0 +1,2 @@
+# The fixture must keep its LF endings: the test checks that check_batch.py catches an LF batch file.
+tests/fixtures/broken-brackets.cmd -text

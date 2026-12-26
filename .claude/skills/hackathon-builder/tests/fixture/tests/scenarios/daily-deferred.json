@@ -1,0 +1,21 @@
+{
+ "name": "daily-deferred",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_SCRIPT": "{hackathon}/ai_sim.py",
+  "DEMO_DEFER": "1"
+ },
+ "answers": [
+  "",
+  "Y",
+  "SPY"
+ ],
+ "expect_status": {
+  "D1": "deferred",
+  "H1": "passed"
+ },
+ "label": "STUB",
+ "timeout": 300
+}

@@ -1,0 +1,1 @@
+The prompt names the file to read and the file to write, so the result can be checked.

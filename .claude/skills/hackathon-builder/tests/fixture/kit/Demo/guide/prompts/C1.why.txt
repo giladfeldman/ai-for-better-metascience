@@ -1,0 +1,1 @@
+Sends a pretend order once; running it again never sends twice.

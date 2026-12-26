@@ -1,0 +1,28 @@
+{
+ "name": "limit-all-models-stops",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_MODE": "limit"
+ },
+ "answers": [
+  "",
+  "M",
+  "N",
+  ""
+ ],
+ "expect_status": {
+  "A1": "failed",
+  "C1": "not run"
+ },
+ "expect_output": [
+  "free limit",
+  "opencode/mimo-v2.6-flash-free"
+ ],
+ "forbid_output": [
+  "Every required step has passed"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

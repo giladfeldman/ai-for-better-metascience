@@ -1,0 +1,27 @@
+{
+ "name": "protected-file-restored",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_SCRIPT": "{hackathon}/ai_sim.py",
+  "AI_TAMPER": "1"
+ },
+ "answers": [
+  "",
+  "R",
+  "Y",
+  "SPY"
+ ],
+ "expect_status": {
+  "A1": "passed"
+ },
+ "expect_files": [
+  "backups/*/tools/safe.py"
+ ],
+ "expect_output": [
+  "Restored"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

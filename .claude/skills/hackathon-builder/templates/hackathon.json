@@ -1,0 +1,6 @@
+{"id": "{{ID}}", "title": "{{TITLE}}", "version": "{{DATE}}",
+ "template": "kit/{{WORK}}", "zip_folder": "{{WORK}}-kit",
+ "work_dir": {"default": "~/{{WORK}}", "codespace": "/workspaces/MetaScience/{{WORK}}"},
+ "kit_owned": ["guide/*"], "exclude": [], "modules": [],
+ "student_docs": ["STUDENT-WALKTHROUGH.md", "AI-BACKUP.md", "EMAIL-TO-STUDENTS.md"],
+ "instructor_docs": ["INSTRUCTOR-RUN-SHEET.md"]}

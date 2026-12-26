@@ -1,0 +1,5 @@
+{"id": "demo", "title": "Demo hackathon (engine tests)", "version": "test-1",
+ "template": "kit/Demo", "zip_folder": "Demo-kit",
+ "work_dir": {"default": "~/DemoLab", "codespace": "/workspaces/MetaScience/DemoLab"},
+ "kit_owned": ["guide/*", "tools/*"],
+ "student_docs": ["docs/*.md"]}

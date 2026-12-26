@@ -1,0 +1,33 @@
+{
+ "name": "autopilot-ok",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_SCRIPT": "{hackathon}/ai_sim.py"
+ },
+ "answers": [
+  "",
+  "Y",
+  "SPY"
+ ],
+ "expect_status": {
+  "I1": "passed",
+  "R1": "passed",
+  "A1": "passed",
+  "C1": "passed",
+  "D1": "passed",
+  "H1": "passed"
+ },
+ "expect_files": [
+  "handin/demo_*.zip",
+  "output/order.txt",
+  "log/guide-log.md",
+  "state/snapshots/*.zip"
+ ],
+ "expect_output": [
+  "Every required step has passed"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

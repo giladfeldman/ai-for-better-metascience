@@ -1,0 +1,20 @@
+{
+ "name": "skip-is-not-done",
+ "args": [],
+ "answers": [
+  "",
+  "S"
+ ],
+ "expect_status": {
+  "A1": "skipped",
+  "C1": "not run"
+ },
+ "expect_output": [
+  "Still to do"
+ ],
+ "forbid_output": [
+  "Every required step has passed"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

@@ -1,0 +1,22 @@
+{
+ "name": "confirm-refused-sends-nothing",
+ "args": [
+  "--autopilot"
+ ],
+ "env": {
+  "STUB_SCRIPT": "{hackathon}/ai_sim.py"
+ },
+ "answers": [
+  "",
+  "Y",
+  "no"
+ ],
+ "expect_status": {
+  "C1": "skipped"
+ },
+ "forbid_files": [
+  "output/order.txt"
+ ],
+ "label": "STUB",
+ "timeout": 300
+}

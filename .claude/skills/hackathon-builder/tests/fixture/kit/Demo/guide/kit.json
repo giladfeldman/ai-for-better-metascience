@@ -1,0 +1,4 @@
+{"title": "Demo hackathon", "models": ["opencode/deepseek-v4.1-flash-free", "opencode/mimo-v2.6-flash-free"],
+ "protected": ["tools/safe.py"],
+ "handin": {"name": "demo", "include": ["notes/*", "output/*", "log/*"], "exclude": ["notes/.keep"],
+            "secret_patterns": ["PK[A-Z0-9]{16,}"], "max_mb": 5}}

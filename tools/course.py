@@ -32,11 +32,11 @@ spec.loader.exec_module(check)
 
 def table(hs):
     out = [] if any(h["status"] == "available" for h in hs) else ["**None of them can be downloaded yet.** A title becomes a link on the day its hackathon is ready.", ""]
-    for wave, head in ((1, "### First ten"), (2, "### Next")):
+    for wave, head in ((1, "### First group"), (2, "### Next")):
         out += [head, "", "| Hackathon | What it teaches | What you do | Level | Status |", "|---|---|---|---|---|"]
         for h in (h for h in hs if h["wave"] == wave):
             name = f"[{h['title']}]({LINK}{h['id']})" if h["status"] == "available" else f"**{h['title']}**"
-            time = f"; {h['hours']} hours" if h["hours"] else ""
+            time = f"; {h['hours']}{'' if 'minutes' in h['hours'] else ' hours'}" if h["hours"] else ""
             out.append(f"| {name} | {h['lesson']} | {h['do']} | {h['level']}; {h['tool']}{time} | {h['status']} |")
         out.append("")
     return "\n".join(out)

@@ -229,6 +229,30 @@ def test_the_windows_file(sample, tmp_path, box):
     assert code == 2 and "Extract All" in out, out
 
 
+def test_uv_without_internet_falls_back_to_an_installed_python(sample, tmp_path, box):
+    """A stand-in uv that always fails, as the real one does when it must download Python and cannot."""
+    import os
+    d = unpacked(sample, tmp_path)
+    share._save("no")
+    fake = tmp_path / "fake"
+    fake.mkdir()
+    here = str(Path(sys.executable).parent)
+    if sys.platform == "win32":
+        (fake / "uv.cmd").write_text("@exit /b 2\r\n")
+        system = os.environ["SystemRoot"]
+        code, out = start(d, tmp_path, os.environ["COMSPEC"], "/d", "/c", d / "START-WINDOWS.cmd", PATH=f"{fake};{here};{system}\\System32;{system}", USERPROFILE=str(tmp_path))
+        assert code == 0 and "would open LEARN.docx" in out, out
+    bash = next((b for b in (r"C:\Program Files\Git\bin\bash.exe", "/bin/bash") if Path(b).exists()), None)
+    (fake / "uv").write_text("#!/bin/bash\nexit 2\n", newline="\n")
+    (fake / "python3").write_text(f'#!/bin/bash\nexec "{Path(sys.executable).as_posix()}" "$@"\n', newline="\n")
+    for f in ("uv", "python3"):
+        (fake / f).chmod(0o755)
+    shutil.rmtree(d)
+    d = unpacked(sample, tmp_path)
+    code, out = start(d, tmp_path, bash, d / "START-MAC.command", PATH=f"{fake}{os.pathsep}{os.environ['PATH']}", HOME=str(tmp_path))
+    assert code == 0 and "would open LEARN.docx" in out, out
+
+
 def test_the_mac_file_in_bash(sample, tmp_path, box):
     bash = next((b for b in (r"C:\Program Files\Git\bin\bash.exe", "/bin/bash") if Path(b).exists()), None)
     assert bash, "no bash on this computer"

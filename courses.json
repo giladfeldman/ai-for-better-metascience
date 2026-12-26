@@ -1,6 +1,9 @@
 {
  "about": "The hackathons of the course. README.md and any web page about the course are made from this list: python tools/course.py --write",
  "hackathons": [
+  {"id": "regression-to-the-mean", "title": "Regression to the mean", "wave": 1, "status": "available", "class": false, "level": "beginner", "tool": "Python", "hours": "45 minutes",
+   "lesson": "Pick the worst scorers, test them again, and they improve without any help; so a before-after improvement proves little without a comparison.",
+   "do": "guess, then test an invented class twice, change how much luck a test has, and try out a programme that does nothing", "before": []},
   {"id": "many-analysts", "title": "Many analysts", "wave": 1, "status": "available", "class": true, "level": "beginner", "tool": "R", "hours": "2 to 2½",
    "lesson": "Careful people who ask one question of one table can get different answers; a plan written first keeps you from picking the one you like.",
    "do": "repair a research plan with planted errors, lock it, open the real data, and see your result among 32 analyses", "before": []},

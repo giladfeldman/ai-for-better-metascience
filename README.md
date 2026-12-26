@@ -13,10 +13,11 @@ Every step also works without an AI.
 ## The hackathons
 <!-- made from courses.json by tools/course.py -->
 
-### First ten
+### First group
 
 | Hackathon | What it teaches | What you do | Level | Status |
 |---|---|---|---|---|
+| [Regression to the mean](https://github.com/giladfeldman/hackathon-regression-to-the-mean) | Pick the worst scorers, test them again, and they improve without any help; so a before-after improvement proves little without a comparison. | guess, then test an invented class twice, change how much luck a test has, and try out a programme that does nothing | beginner; Python; 45 minutes | available |
 | [Many analysts](https://github.com/giladfeldman/hackathon-many-analysts) | Careful people who ask one question of one table can get different answers; a plan written first keeps you from picking the one you like. | repair a research plan with planted errors, lock it, open the real data, and see your result among 32 analyses | beginner; R; 2 to 2½ hours | available |
 | **Checking published results** | Many errors in published papers can be found with the numbers that the paper itself reports. | recompute reported statistics with free checkers and with an AI, and find out where each of them is wrong | beginner; R | preparing |
 | **Build a simulation** | You understand a statistical idea when you can build a small world in which it happens. | build an interactive simulation of one idea, such as p-hacking or low power, and test it against known answers | beginner; R or a web page | preparing |
@@ -44,6 +45,7 @@ Every step also works without an AI.
 A hackathon counts as *available* only when its page offers a tested download. What was tested, and what was not, stands in its `TEST-RESULTS.md`.
 
 ## Where to start
+**Only 45 minutes?** *Regression to the mean*: short, no R, a good first try.
 **Never analysed data?** Start with *Many analysts*, then *Checking published results*.
 **You read papers and doubt some of them?** *Checking published results*, then *Verify a meta-analysis* and *Publication bias*.
 **You want to build something?** *Build a simulation*, then *Ship a research tool*.

@@ -7,7 +7,9 @@ what usually goes wrong, a scoring table and ideas for a shorter version. This p
 A session works when learners first commit to an answer, then do something, and then see how far off they were. So plan fewer hackathons and keep the
 time for the talk at the end. As a rule: one hackathon fills one session of three hours.
 
-## Three plans
+## Four plans
+**One lesson (50 minutes).** *Regression to the mean*. Learners need a laptop with Python; who has none works with a neighbour or follows on paper.
+
 **One afternoon (3 hours).** *Many analysts*. It needs no earlier knowledge, and everybody ends with one picture.
 
 **One week (5 sessions).**

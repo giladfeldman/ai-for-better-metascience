@@ -49,6 +49,7 @@ def save(names, tested, version):
     """After every model, so that a stopped run keeps what it found."""
     d = json.loads(FILE.read_text(encoding="utf-8"))
     d["tested"] = {n: tested[n] for n in names if n in tested}
+    d["updated"] = max([d["updated"], *d["tested"].values()])
     d["tested_with"] = "OpenCode " + version.split()[-1].lstrip("v")
     FILE.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return len(d["tested"])

@@ -30,6 +30,7 @@ Way around for everyone: ask the AI in the opened folder to "start the hackathon
 | Clipboard | `pbcopy` (built in) |
 
 ## Codespace
+**Not tested on the real service (NOT RUN), and no public hackathon offers it.** The paths below are those of one course; adapt them. Do not promise it to learners before a real run.
 Start: in the course Codespace, drag the zip into the Explorer, then in the terminal:
 `python3 -m zipfile -e <name>.zip .` and `bash <folder>/START-CODESPACE.sh`. The work folder goes to
 `/workspaces/MetaScience/<Template>` (persists across restarts, unlike `~`).

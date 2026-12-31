@@ -8,4 +8,5 @@ authors:
     orcid: "https://orcid.org/0000-0003-2812-6599"
 version: {{VERSION}}
 license: AGPL-3.0-only
-url: "https://scirenity.com"
+repository-code: "https://github.com/giladfeldman/hackathon-{{NAME}}"
+url: "https://github.com/giladfeldman/hackathon-{{NAME}}"

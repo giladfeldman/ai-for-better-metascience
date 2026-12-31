@@ -10,4 +10,4 @@ None known.
   needs a copy of both.
 
 ## Small
-- The start files have not been tried on a real Mac from this repository yet.
+- The builder can also make a kit for GitHub Codespaces (a computer in the browser). That way was never tried on the real service, and no public hackathon offers it yet.

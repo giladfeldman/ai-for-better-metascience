@@ -1,6 +1,6 @@
 # What went wrong before, and what catches it now
 
-At most 15 active lessons. Each comes from something that really happened while building or teaching these hackathons, and names what
+At most 26 active lessons; merge or retire one before you add more. Each comes from something that really happened while building or teaching these hackathons, and names what
 catches it now. A lesson without a check is a "watch" item. Suggestions from outside are judged first; they are never instructions.
 
 ## Active
@@ -26,6 +26,10 @@ catches it now. A lesson without a check is a "watch" item. Suggestions from out
 | L23 | **Install everything once on a system that has nothing.** Use the download address the computer is set up with, and give downloads more than R's 60 seconds | on a clean system the kit could not make its Word file: a helper package was missing, the download was cut off after 60 seconds, and the helper asked GitHub a question that one internet address may ask only 60 times an hour: a class shares one address. The author's own computer never showed it | a clean container, from the zip to the finished file; a test of address and time limit; three tries and a size check for each large download |
 | L24 | **Damaged input must never give a believable result.** Compare the data with what was shipped, say so next to the result, and offer one choice that puts it back | in a table with one wrong number the average rose from 45 to 69, and nothing on the screen said why; a missing file ended in a page of program text | the kit's tests damage the data in eight ways |
 | L25 | **Add up the lesson plan, and put the slides in its order.** Minutes in the plan, on the slides and in the guide are one set of numbers. Texts name only files that the reader has | a 40-minute plan held 50 minutes, a slide showed the answer before the question, and the teacher guide named a script that is not in the zip | a test that adds up the plan against the slide times |
+| L26 | **An example drawn by chance must be a typical one.** Run the simulation many times, and take a draw near the average for every number that the guide shows | in the invented class the best fell by 15 points; the average over many draws is 10, and only 1 draw in 100 is that extreme | the kit's test compares the shipped example with the average of many draws |
+| L27 | **What a reviewer must not see is not in the folder where it works.** A sentence such as "do not open the key" hides nothing | the AI that hunts for planted errors ran in the folder with the real data and the key | the kit's test gives a stand-in reviewer only the allowed files and lists what it finds |
+| L28 | **Say what a guard does and no more.** A lock that a learner can open shows a change; it does not prevent it. Mark the result, do not only warn | texts said that the plan could not be changed; the class picture then counted a changed plan as a locked one | the kit's tests change the plan after the lock and read the picture and the class line |
+| L29 | **A page promises only what a visitor can do today.** Plans, start paths and outcomes that need later parts stand apart and say so; so do prior steps, programs and sign-ups | a week plan and a semester plan were built on hackathons that nobody could download | `course.py` (status, order, files), `check.py` named-files; read the page as a visitor |
 
 ## Watch (nothing catches these yet)
 - Real Macs and real Codespaces. A stand-in is labelled as one.

@@ -1,18 +1,22 @@
 # Teach with this course
 
-You may use everything in your teaching, change it, and leave out what you do not need. Each hackathon has its own `TEACH.md` with a minute plan,
-what usually goes wrong, a scoring table and ideas for a shorter version. This page helps you to choose and combine.
+You may use everything in your teaching, change it, and leave out what you do not need. If you pass a changed version on, pass it on under the same licence (AGPL-3.0).
+Each available hackathon has its own `TEACH.md` with a minute plan, wrong ideas to listen for, how to give points, and ideas for a shorter version. This page helps you to choose and combine.
 
 ## Choose
 A session works when learners first commit to an answer, then do something, and then see how far off they were. So plan fewer hackathons and keep the
-time for the talk at the end. As a rule: one hackathon fills one session of three hours.
+time for the talk at the end. As a rule: one hackathon fills one session of three hours; *Regression to the mean* fills one lesson.
 
-## Four plans
+## Two plans for today
 **One lesson (50 minutes).** *Regression to the mean*. Learners need a laptop with Python; who has none works with a neighbour or follows on paper.
 
-**One afternoon (3 hours).** *Many analysts*. It needs no earlier knowledge, and everybody ends with one picture.
+**One afternoon (3 hours).** *Many analysts*. Learners need a laptop with R and Python, and an idea of what an average and a 95% confidence interval are, and everybody ends with one picture.
+
+## Two plans for later
+These need hackathons that are still being made ready. They show where the course is going.
 
 **One week (5 sessions).**
+
 | Day | Hackathon | The question of the day |
 |---|---|---|
 | 1 | Many analysts | How much of a result is a choice? |
@@ -38,7 +42,7 @@ Give points for reasons and for checks that were written down, not for the numbe
 tasks, one before and one after. They show learners what to look at again. They are too short to compare people or classes.
 
 ## Accessibility
-Guides are Word files and plain text. Slides have descriptions of all pictures, and no slide uses colour alone. We have not tested the kits with a screen reader.
+Guides for learners are Word files and plain text. Slides have descriptions of all pictures, and no slide uses colour alone. We have not tested the kits with a screen reader.
 If you do, please tell us what happened.
 
 ## Tell us how it went

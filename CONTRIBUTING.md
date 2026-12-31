@@ -10,7 +10,7 @@ You do not need to be a programmer.
 
 Leave out names, student work and anything private: issues are public.
 
-**Build a hackathon yourself.** Read `STANDARDS.md` in the builder folder, or open this folder in Claude Code or OpenCode and say what you want to teach. Your
+**Build a hackathon yourself.** Read `STANDARDS.md` in the builder folder, or get a copy of this whole repository, open its top folder in Claude Code and say what you want to teach. Your
 hackathon can live in your own repository; if it meets the standard, we add it to the list, under your name.
 
 **Send a change.** Edit the file on GitHub (the pencil), or in your own copy, and send a pull request. If you can, run `python tools/course.py` first and paste what

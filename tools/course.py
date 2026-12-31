@@ -22,6 +22,7 @@ FILES = ["README.md", "TEACHING.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "S
          *(f"{BUILDER}/{f}" for f in ("SKILL.md", "STANDARDS.md", "LESSONS.md", "scripts/new_public_repo.py", "public/tools/check.py", "slides/template.pptx", "engine/guide.py"))]
 SITES = {"scirenity.com", "orcid.org", "github.com", "raw.githubusercontent.com", "opencode.ai", "cran.r-project.org", "cloud.r-project.org", "doi.org", "docs.astral.sh", "astral.sh", "www.gnu.org"}
 SAME = {"free-ai.json": "free-ai/free-ai.json", "LICENSE": "public/LICENSE", "SECURITY.md": "public/SECURITY.md", "CODE_OF_CONDUCT.md": "public/CODE_OF_CONDUCT.md"}
+ELSEWHERE = ("TEACH.md", "LEARN.md", "PRIVACY.md", "TEST-RESULTS.md")       # files of each hackathon
 STATUS = ("available", "preparing", "planned")
 LINK = "https://github.com/giladfeldman/hackathon-"
 
@@ -33,13 +34,27 @@ spec.loader.exec_module(check)
 def table(hs):
     out = [] if any(h["status"] == "available" for h in hs) else ["**None of them can be downloaded yet.** A title becomes a link on the day its hackathon is ready.", ""]
     for wave, head in ((1, "### First group"), (2, "### Next")):
-        out += [head, "", "| Hackathon | What it teaches | What you do | Level | Status |", "|---|---|---|---|---|"]
+        out += [head, "", "| Hackathon | What it teaches | What you do | Level, programs, time | Status |", "|---|---|---|---|---|"]
         for h in (h for h in hs if h["wave"] == wave):
             name = f"[{h['title']}]({LINK}{h['id']})" if h["status"] == "available" else f"**{h['title']}**"
             time = f"; {h['hours']}{'' if 'minutes' in h['hours'] else ' hours'}" if h["hours"] else ""
-            out.append(f"| {name} | {h['lesson']} | {h['do']} | {h['level']}; {h['tool']}{time} | {h['status']} |")
+            titles = {x["id"]: x["title"] for x in hs}
+            first = "; first do *" + "* and *".join(titles.get(b, b) for b in h["before"]) + "*" if h.get("before") else ""
+            out.append(f"| {name} | {h['lesson']} | {h['do']} | {h['level']}; {h['tool']}{time}{first} | {h['status']} |")
         out.append("")
     return "\n".join(out)
+
+
+def in_a_circle(start, before):
+    seen, todo = set(), list(before.get(start, []))
+    while todo:
+        b = todo.pop()
+        if b == start:
+            return True
+        if b not in seen:
+            seen.add(b)
+            todo += before.get(b, [])
+    return False
 
 
 def problems(root):
@@ -66,6 +81,12 @@ def problems(root):
             yield f"courses.json: {h['id']} is available, so it needs its measured hours"
         if h.get("status") == "preparing" and not h.get("class"):
             yield f"courses.json: {h['id']}: 'preparing' promises that it was used in a class"
+        if h.get("status") == "planned" and h.get("class"):
+            yield f"courses.json: {h['id']}: 'planned' says that it was never used in a class, but class is true"
+        if h.get("wave") not in (1, 2):
+            yield f"courses.json: {h['id']}: wave is 1 or 2; any other number would leave it out of the table"
+        if in_a_circle(h["id"], {x["id"]: x.get("before", []) for x in hs}):
+            yield f"courses.json: {h['id']} has to be done before itself"
         for b in h.get("before", []):
             if b not in ids:
                 yield f"courses.json: {h['id']} builds on '{b}', which is not in the list"
@@ -86,6 +107,13 @@ def problems(root):
             host = re.sub(r"^https?://([^/:?#]+).*", r"\1", u).lower().rstrip(".,")
             if host not in SITES and f != "free-ai.json":
                 yield f"{f}: {host} is not on the list of allowed addresses in tools/course.py"
+    for f in ("README.md", "TEACHING.md", "CONTRIBUTING.md", "TODO.md", "THIRD-PARTY.md"):
+        for name in re.findall(r"`([\w./-]+\.(?:md|json|py))`", read(f)):
+            if name not in ELSEWHERE and not (r.root / name).exists() and not (r.root / BUILDER / name).exists():
+                yield f"{f} names `{name}`, which is not here"
+    free = json.loads(read("free-ai.json") or "{}")
+    if free.get("tested") and free.get("updated", "") < max(free["tested"].values()):
+        yield "free-ai.json: 'updated' is older than the newest test in it"
     for f in r.files:
         if re.search(r"~/\.claude/skills|_shared/", read(f)) and f != "tools/course.py" and Path(f).suffix in (".md", ".py") and not f.endswith(("public/tools/check.py", "tests/test_public.py")):
             yield f"{f} uses something outside this repository"
@@ -112,6 +140,7 @@ def online(root):
             except Exception as e:
                 yield f"{h['id']} is called available, but it has no release ({getattr(e, 'code', type(e).__name__)})"
     seen = {u.rstrip(".,;:*)") for f in r.text_files() if not f.startswith(BUILDER) and f not in ("tools/course.py", "free-ai.json") for u in check.URL.findall(r.read(f))}
+    seen |= {p["key_page"] for p in json.loads(r.read("free-ai.json"))["providers"]}
     for u in sorted(seen):
         try:
             urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (link check)"}), timeout=20).close()
@@ -132,6 +161,11 @@ def edit(f, a, b):
 FAULTS = {
     "a missing file": lambda root: (root / "TEACHING.md").unlink(),
     "a status that is not true": edit("courses.json", '"status": "planned", "class": false', '"status": "preparing", "class": false'),
+    "a third group":  edit("courses.json", '"wave": 2', '"wave": 3'),
+    "a circle": edit("courses.json", '"before": ["error-checking"]', '"before": ["verify-a-meta-analysis"]'),
+    "planned but used": edit("courses.json", '"status": "planned", "class": false', '"status": "planned", "class": true'),
+    "a file that is not here": edit("README.md", "`TEACHING.md`", "`TEACHING-GONE.md`"),
+    "a list with an old date": edit("free-ai.json", '"updated": "2026', '"updated": "2025'),
     "an old table": edit("courses.json", "Many analysts", "Very many analysts"),
     "an unknown earlier hackathon": edit("courses.json", '["error-checking"]', '["gone"]'),
     "a plan with an unknown hackathon": edit("TEACHING.md", "| Build a simulation |", "| Build a rocket |"),

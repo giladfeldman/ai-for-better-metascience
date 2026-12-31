@@ -24,14 +24,16 @@ A free hackathon from the course *AI for (better) metascience*. Do it alone or t
 What was tested, on which computers, and what was not: `TEST-RESULTS.md` on the project's web page.
 
 ## Privacy
-Nothing is sent to us unless you say yes to a question at the start. `PRIVACY.md` shows exactly what.
+Nothing is sent to us unless you say yes to a question at the start. `PRIVACY.md` shows exactly what. Whatever you answer, the kit asks GitHub for the newest list of
+free AI models; GitHub then sees your internet address, as with any web page.
 The AI service you choose sees what you write to it. Do not paste unpublished manuscripts or personal data.
 
 ## Known problems
 See `TODO.md`.
 
 ## If you build on it
-A website or tool that you build from this kit and put online must share its source too, under the same licence. Material made by others keeps
+Using the kit, printing it and showing the slides asks nothing of you, and you may change it for yourself. If you share a changed version, or put
+a website or tool made from this kit online, it must share its source too, under the same licence (AGPL-3.0). Material made by others keeps
 its own terms: `THIRD-PARTY.md`. Before you give a changed copy to others, empty the address after `receiver` in
 `share/message.json`: otherwise your learners are asked to send their messages to us. More workshops, courses and tools: https://scirenity.com
 

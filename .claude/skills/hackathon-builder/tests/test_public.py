@@ -158,6 +158,8 @@ def test_the_zip_leaves_out_what_git_does_not_know_and_keeps_data_bytes(sample, 
     import zipfile
     d = copy_of(sample, tmp_path)
     (d / "kit/data.csv").write_bytes(b"a,b\r\n1,2\r\n")
+    for x in ("tsx", "mts", "jsx", "ts", "mjs", "css"):            # line ends of the computer must not change the zip
+        (d / f"kit/page.{x}").write_bytes(b"one\r\ntwo\r\n")
     (d / "slides/old").mkdir()
     (d / "slides/old/draft.pptx").write_bytes(b"x")
     subprocess.run(["git", "init", "-q"], cwd=d, check=True)
@@ -168,6 +170,8 @@ def test_the_zip_leaves_out_what_git_does_not_know_and_keeps_data_bytes(sample, 
     assert "LEFT OUT, git does not know it: kit/my-draft.md" in out
     assert not {"two-answers/kit/my-draft.md", "two-answers/slides/old/draft.pptx"} & set(names.namelist())
     assert names.read("two-answers/kit/data.csv") == b"a,b\r\n1,2\r\n"
+    for x in ("tsx", "mts", "jsx", "ts", "mjs", "css"):
+        assert names.read(f"two-answers/kit/page.{x}") == b"one\ntwo\n", x
 
 
 # ---- the start files, from the unpacked zip, with an own answer file and no window --------------------------------------

@@ -5,7 +5,7 @@ At the end you have: {{OUTCOME}}. You can stop after any part and continue anoth
 ## Before you start
 1. If this is still inside the zip: unpack the whole zip first (right-click > *Extract All* on Windows, double-click on a Mac), best in Documents.
 2. Do the task in `tasks/before.docx` (5 minutes, no help). You do a similar one at the end. It is feedback for yourself, not a test.
-3. Double-click `START-WINDOWS.cmd` or `START-MAC.command`. If your computer warns you: on Windows choose *More info > Run anyway*; on a Mac open
+3. Double-click `START-WINDOWS.cmd` or `START-MAC.command`. The first time a page also asks whether the kit may tell us, without your name, what worked and what did not; answer as you like, nothing is sent without your yes. If your computer warns you: on Windows choose *More info > Run anyway*; on a Mac open
    *System Settings > Privacy & Security* and choose *Open Anyway*. If it still does not start, go on here: every step has a way without it.
 
 ## The free AI: get it, open it, change it
@@ -33,7 +33,7 @@ It is optional: every step also works without it.
 
 **Without the AI:** {{BYHAND}}
 
-**Check yourself:** {{QUESTION}} The usual wrong answer is {{WRONG}}, because {{WHY}}.
+**Check yourself:** {{QUESTION}} *Answer first; what we say is at the end of this guide.*
 
 ## Where was the AI wrong, and how did you know?
 Write down one thing the AI got wrong or missed, and what you opened to find out: the source, the data or the code.
@@ -41,6 +41,9 @@ Then do `tasks/after.docx` and compare your points with `answers/tasks-key.docx`
 
 ## Your own idea
 {{EXTENSIONS}}
+
+## Check yourself: what we say
+**Part 1.** {{QUESTION}} The usual wrong answer is {{WRONG}}, because {{WHY}}.
 
 ## If something goes wrong
 | You see | Do this |

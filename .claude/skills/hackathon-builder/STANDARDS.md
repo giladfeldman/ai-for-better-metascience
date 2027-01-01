@@ -31,7 +31,7 @@ An item that cannot be met needs a written reason in `TODO.md`, in words a stran
 | L2 | **3 to 5 objectives a teacher could observe** ("finds a planted error and shows the line"), never "understands" or "is aware of". Every activity and every check names the objective it serves; an activity that serves none goes. | check (count, verbs, links) |
 | L3 | **Prior knowledge is stated** and a two-minute way to get it is given. No coding is assumed unless the README says so. | check (present) |
 | L4 | **Learners commit before they see.** Before each result, they write their own answer. The kit shows that first answer beside the result. | read |
-| L5 | **A check for understanding in every part**, with the usual wrong answer and what it means. | check (per part), read |
+| L5 | **A check for understanding in every part**, with the usual wrong answer and what it means. The answer stands at the end of the guide, never next to the question. | check (per part), read |
 | L6 | **By hand first, then with the AI.** The learner does a small piece alone, so there is something to compare the AI with. Where doing it by hand would be a second course, they inspect a finished result instead. | read |
 | L7 | **Reflection on the AI:** what did it get wrong, and how did you know? "It looked wrong" is not a check; opening the source, the data or the code is. | check (present), read |
 | L8 | **A finish line and an exit after each part.** One paper, one effect or one simulation is a complete result. Nothing forces completing everything. The learner can stop and continue another day. | check (finish line per part) |

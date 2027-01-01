@@ -5,28 +5,26 @@ Each available hackathon has its own `TEACH.md` with a minute plan, wrong ideas 
 
 ## Choose
 A session works when learners first commit to an answer, then do something, and then see how far off they were. So plan fewer hackathons and keep the
-time for the talk at the end. As a rule: one hackathon fills one session of three hours; *Regression to the mean* fills one lesson.
+time for the talk at the end. As a rule: *Many analysts* fills a session of three hours, *Regression to the mean* one lesson, and each of the others a session of 90 minutes to two hours.
 
-## Two plans for today
+## Three plans for today
 **One lesson (50 minutes).** *Regression to the mean*. Learners need a laptop with Python; who has none works with a neighbour or follows on paper.
 
 **One afternoon (3 hours).** *Many analysts*. Learners need a laptop with R and Python (about 2 hours and 40 minutes of work, and a break), and an idea of what an average and a 95% confidence interval are, and everybody ends with one picture.
 
-## Two plans for later
-These need hackathons that are still being made ready. They show where the course is going.
-
-**One week (5 sessions).**
+**One week (5 sessions).** Nobody has taught this week as a whole yet. The hackathons are shorter forms of what was used in classes.
 
 | Day | Hackathon | The question of the day |
 |---|---|---|
 | 1 | Many analysts | How much of a result is a choice? |
-| 2 | Checking published results | Are the numbers in a paper possible? |
-| 3 | Build a simulation | What does chance look like? |
-| 4 | Publication bias | What do we not see? |
-| 5 | Ship a research tool, or a free project | What can I give to others? |
+| 2 | Error-checking | Are the numbers in a paper possible, and does it matter? |
+| 3 | Publication bias | What do we not see? |
+| 4 | AI superpowers | How good is my helper, and how do I know? |
+| 5 | Research website | What do I tell other people, and is it true? |
 
+## A plan for later
 **One semester (12 to 14 weeks).** The five sessions above in weeks 2, 4, 6, 8 and 10. In the weeks between, learners apply the same idea to a paper of their
-own field and bring one page. *Verify a meta-analysis* fits after week 8. The last two weeks are for projects: improve a hackathon, build a tool, or check a
+own field and bring one page. *Build a simulation* and *Verify a meta-analysis*, which are still being made ready, fit after week 6. The last two weeks are for projects: improve a hackathon, build a tool, or check a
 paper together, and write down what the AI got wrong.
 
 Only the hackathons marked *available* in `README.md` can be downloaded today. Plan with those, and look again later.

@@ -16,4 +16,4 @@ hackathon can live in your own repository; if it meets the standard, we add it t
 **Send a change.** Edit the file on GitHub (the pencil), or in your own copy, and send a pull request. If you can, run `python tools/course.py` first and paste what
 it says. The review skill in `.claude/skills/` shows what we look at.
 
-By contributing you agree that your work is shared under the GNU AGPL, version 3. This is spare-time work: we read everything, but cannot promise when we answer.
+By contributing you agree that your work is shared under the GNU AGPL, version 3, and that Gilad Feldman, the author of this course, may also license it commercially, as the README offers. You keep the copyright in your work. This is spare-time work: we read everything, but cannot promise when we answer.

@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.0 (2027-01-01)
+Four more hackathons can be downloaded: *Error-checking*, *Publication bias*, *AI superpowers* and *Research website*. There is now a plan for a week with what is ready. Whoever contributes
+also allows the author to license the part commercially, as the README offers (`CONTRIBUTING.md`). In the builder: answers to *Check yourself* stand at the end of a guide, and four new lessons (L30 to L33).
+
 ## 1.0.4 (2027-01-01)
 Corrections after a second outside review: the page says what you need to know before each hackathon, and that the lock in *Many analysts* is a record for yourself. Three free models that gave
 no answer within five minutes in a longer step are no longer offered. The templates of the builder no longer send learners to a Codespace. The checks read the list of free models with the same rules as the kits, and

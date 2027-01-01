@@ -8,8 +8,8 @@ partner, and you learn to check the AI as strictly as you check a paper.
 - **Make it better:** report a problem, suggest a hackathon, or build one: `CONTRIBUTING.md`.
 
 **It costs nothing.** No step needs a paid service, and no step needs a bank card: if a page asks for one, stop there and never enter a card.
-Every step also works without an AI. The hackathons run on a Windows or Mac laptop; the table says which free programs each one needs.
-The free AI models of OpenCode needed no account when we last looked; other free services ask for an e-mail address, a Google account or a phone number.
+Every step also works without an AI; some steps need the free programs in the table, such as Python or R. The hackathons run on a Windows or Mac laptop; the table says which free programs each one needs.
+The free AI models of OpenCode needed no account when we last looked (26 December 2026), and they have a daily limit; other free services ask for an e-mail address, a Google account or a phone number.
 
 ## The hackathons
 <!-- made from courses.json by tools/course.py -->
@@ -19,7 +19,7 @@ The free AI models of OpenCode needed no account when we last looked; other free
 | Hackathon | What it teaches | What you do | Level, programs, time | Status |
 |---|---|---|---|---|
 | [Regression to the mean](https://github.com/giladfeldman/hackathon-regression-to-the-mean) | Pick the worst scorers, test them again, and on average they improve without any help; so a before-after improvement proves little without a comparison. | guess, then test an invented class twice, change how much luck a test has, and try out a programme that does nothing | beginner; Python; 45 minutes | available |
-| [Many analysts](https://github.com/giladfeldman/hackathon-many-analysts) | Careful people who ask one question of one table can get different answers; a plan that you write first and keep to stops you from picking the one you like. | repair a research plan with planted errors, lock it, open the real data, and see your result among 32 analyses | beginner; R and Python; 2 to 2½ hours | available |
+| [Many analysts](https://github.com/giladfeldman/hackathon-many-analysts) | Careful people who ask one question of one table can get different answers; a plan that you write first and keep to stops you from picking the one you like. | repair a research plan with planted errors, lock it as a record for yourself, open the real data, and see your result among 32 analyses | beginner; R and Python; 2 to 2½ hours | available |
 | **Checking published results** | Many errors in published papers can be found with the numbers that the paper itself reports. | recompute reported statistics with free checkers and with an AI, and find out where each of them is wrong | beginner; R | preparing |
 | **Build a simulation** | You understand a statistical idea when you can build a small world in which it happens. | build an interactive simulation of one idea, such as p-hacking or low power, and test it against known answers | beginner; R or a web page | preparing |
 | **Publication bias** | A summary of published studies can be wrong when the missing studies are not missing by chance. | take published meta-analyses apart, apply bias corrections, and see how far the corrections disagree | some statistics; R; first do *Build a simulation* | preparing |
@@ -44,7 +44,13 @@ The free AI models of OpenCode needed no account when we last looked; other free
 
 *Preparing* means that the hackathon was used in a class and is being made ready for everybody. *Planned* means that it was never used in a class.
 A hackathon counts as *available* only when its page offers a tested download. What was tested, and what was not, stands in its `TEST-RESULTS.md`:
-for both hackathons the steps with an AI were tried on Windows only, not yet on a Mac. *Tested* in the list of free AI models means that a model did one small step, not a whole hackathon.
+for both hackathons the steps with an AI were tried on Windows only, not yet on a Mac. The times are for one learner alone, without getting a free AI; a class needs longer (`TEACHING.md`).
+*Tested* in the list of free AI models means that a model did at least one small step, not a whole hackathon. Models that
+gave nothing within five minutes in a longer step are not offered.
+
+## What you need to know before
+*Regression to the mean*: what an average is. *Many analysts*: what an average and a 95% confidence interval are; it was made for students from the third year on.
+No hackathon marked *beginner* asks you to write code.
 
 ## Where to start
 Today you can choose between the first two. The other names below are being made ready.
@@ -69,8 +75,8 @@ the slide system, the checks, and the list of free AI models. Claude Code reads 
 "I want to build a hackathon about ...". Another AI program? Ask it to read `.claude/skills/hackathon-builder/SKILL.md` first. Without an AI, start with its `STANDARDS.md`.
 
 ## If you build on it
-Using the material, printing it and showing the slides asks nothing of you, and you may change it for yourself. If you share a changed version, or put
-a website or tool made from it online, it must share its source too, under the same licence (AGPL-3.0).
+Using the material, printing it and showing the slides asks nothing of you, and you may change it for yourself. If you share a changed version, or let
+others use a changed version as a website or tool, it must share its source too, under the same licence (AGPL-3.0).
 
 ## Privacy
 This page collects nothing. A hackathon kit asks once whether it may send us short messages about how it goes; without a yes nothing is sent to us. Whatever you answer,

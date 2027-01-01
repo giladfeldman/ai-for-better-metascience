@@ -3,11 +3,11 @@
   "version": "test-1",
   "engine": "1.1.0",
   "zip": "Demo-kit.zip",
-  "zip_sha256": "b2f31b7a7adbaaa579013193095667c1135703f79a35b52ecaf1b25c8dca1c3e",
-  "zip_bytes": 44449,
+  "zip_sha256": "f49a827f474a2066fb10bc02249ddb45dc0b05b7b5bf43258a8bbdb2b749c42d",
+  "zip_bytes": 44327,
   "kit_files": 23,
   "docs": [
     "student/Walkthrough.docx"
   ],
-  "built": "2027-01-01T01:59:40"
+  "built": "2026-12-26T15:13:24"
 }

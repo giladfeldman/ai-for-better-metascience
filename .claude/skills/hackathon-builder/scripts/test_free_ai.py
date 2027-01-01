@@ -5,7 +5,8 @@
     python scripts/test_free_ai.py MODEL ...  only these
 
 It uses the maintainer's own OpenCode sign-ins, one short request per model. A model of a service without a sign-in is written as not
-tried, never as passed. The step: read a file, write one line about it into another file, and change nothing else.
+tried, never as passed. A model under "too_slow" did this small step once, but gave nothing within five minutes when it had to review a
+whole plan; it is tried again only with --all or by name. The step: read a file, write one line about it into another file, and change nothing else.
 """
 import datetime as dt
 import json
@@ -63,7 +64,7 @@ def main(a):
     version = subprocess.run([exe, "--version"], capture_output=True, text=True).stdout.strip()
     tested, only = dict(d.get("tested") or {}), [x for x in a if not x.startswith("--")]
     names = ["/".join(m) for m in free_ai.models({**d, "tested": None})]
-    todo = [n for n in names if (n in only or not only and ("--all" in a or n not in tested)) and n.partition("/")[0] in have]
+    todo = [n for n in names if (n in only or not only and ("--all" in a or n not in tested and n not in d.get("too_slow", {}))) and n.partition("/")[0] in have]
     lock = threading.Lock()
 
     def service(models):                     # one at a time per service: a free service slows down or refuses several at once

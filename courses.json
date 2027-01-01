@@ -6,7 +6,7 @@
    "do": "guess, then test an invented class twice, change how much luck a test has, and try out a programme that does nothing", "before": []},
   {"id": "many-analysts", "title": "Many analysts", "wave": 1, "status": "available", "class": true, "level": "beginner", "tool": "R and Python", "hours": "2 to 2½",
    "lesson": "Careful people who ask one question of one table can get different answers; a plan that you write first and keep to stops you from picking the one you like.",
-   "do": "repair a research plan with planted errors, lock it, open the real data, and see your result among 32 analyses", "before": []},
+   "do": "repair a research plan with planted errors, lock it as a record for yourself, open the real data, and see your result among 32 analyses", "before": []},
   {"id": "error-checking", "title": "Checking published results", "wave": 1, "status": "preparing", "class": true, "level": "beginner", "tool": "R", "hours": "",
    "lesson": "Many errors in published papers can be found with the numbers that the paper itself reports.",
    "do": "recompute reported statistics with free checkers and with an AI, and find out where each of them is wrong", "before": []},

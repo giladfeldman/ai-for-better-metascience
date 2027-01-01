@@ -55,13 +55,12 @@ Then a fresh reader (C22) follows only the student documents and lists where the
 | Folder | What it is | What you do there |
 |---|---|---|
 | `Downloads\{{WORK}}-kit` | the kit you downloaded | only start the guide |
-| `C:\Users\<your name>\{{WORK}}` (Mac: home folder → `{{WORK}}`; Codespace: `/workspaces/MetaScience/{{WORK}}`) | your work folder | everything else |
+| `C:\Users\<your name>\{{WORK}}` (Mac: home folder → `{{WORK}}`) | your work folder | everything else |
 
 **How to open a terminal in the work folder:**
 
 - **Windows:** 
 - **Mac:** 
-- **Codespace:** 
 
 **Going back:** `uv run guide/guide.py --step <STEP>` repeats a step; `--undo` undoes the last one.
 
@@ -71,7 +70,8 @@ Then a fresh reader (C22) follows only the student documents and lists where the
 
 **Mac:** double-click the zip, then double-click `START-MAC.command` (the first time macOS blocks it: System Settings > Privacy & Security > Open Anyway).
 
-**Codespace:** drag the zip into the Explorer, then in the terminal: `python3 -m zipfile -e {{WORK}}-kit.zip .` and `bash {{WORK}}-kit/START-CODESPACE.sh`.
+<!-- A Codespace (a computer in the browser) is not offered here: nobody has tried the kit on the real service. Add that way only after
+     TEST-RESULTS.md has a row "real Codespace" that passed. The commands stand in references/platforms.md. -->
 
 ### Step S0 — <!-- name --> (goal in one line)
 

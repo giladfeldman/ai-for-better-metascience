@@ -26,9 +26,18 @@ ELSEWHERE = ("TEACH.md", "LEARN.md", "PRIVACY.md", "TEST-RESULTS.md")       # fi
 STATUS = ("available", "preparing", "planned")
 LINK = "https://github.com/giladfeldman/hackathon-"
 
-spec = importlib.util.spec_from_file_location("check", ROOT / BUILDER / "public/tools/check.py")
-check = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(check)
+IN_THE_BUILDER = ("STANDARDS.md",)                                         # named in the texts without its folder
+FIELDS = ("id", "title", "lesson", "do", "level", "tool", "status", "wave")
+
+
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / BUILDER / path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+check, free_ai = module("check", "public/tools/check.py"), module("free_ai", "free-ai/free_ai.py")
 
 
 def table(hs):
@@ -37,7 +46,7 @@ def table(hs):
         out += [head, "", "| Hackathon | What it teaches | What you do | Level, programs, time | Status |", "|---|---|---|---|---|"]
         for h in (h for h in hs if h["wave"] == wave):
             name = f"[{h['title']}]({LINK}{h['id']})" if h["status"] == "available" else f"**{h['title']}**"
-            time = f"; {h['hours']}{'' if 'minutes' in h['hours'] else ' hours'}" if h["hours"] else ""
+            time = f"; {h['hours']}{'' if 'minutes' in h['hours'] else ' hours'}" if h.get("hours") else ""
             titles = {x["id"]: x["title"] for x in hs}
             first = "; first do *" + "* and *".join(titles.get(b, b) for b in h["before"]) + "*" if h.get("before") else ""
             out.append(f"| {name} | {h['lesson']} | {h['do']} | {h['level']}; {h['tool']}{time}{first} | {h['status']} |")
@@ -67,6 +76,10 @@ def problems(root):
         hs = json.loads(read("courses.json"))["hackathons"]
     except (ValueError, KeyError):
         yield "courses.json cannot be read"
+        return
+    lacks = [f"courses.json: {h.get('id', h.get('title', 'an entry')) if isinstance(h, dict) else 'an entry'} has no '{k}'" for h in hs for k in FIELDS if not isinstance(h, dict) or h.get(k) in (None, "")]
+    if lacks:
+        yield from lacks                                   # the other checks need these fields
         return
     ids = [h["id"] for h in hs]
     if len(ids) != len(set(ids)) or not ids:
@@ -107,11 +120,16 @@ def problems(root):
             host = re.sub(r"^https?://([^/:?#]+).*", r"\1", u).lower().rstrip(".,")
             if host not in SITES and f != "free-ai.json":
                 yield f"{f}: {host} is not on the list of allowed addresses in tools/course.py"
-    for f in ("README.md", "TEACHING.md", "CONTRIBUTING.md", "TODO.md", "THIRD-PARTY.md"):
+    for f in ("README.md", "TEACHING.md", "CONTRIBUTING.md", "TODO.md", "THIRD-PARTY.md", "CHANGELOG.md", "SECURITY.md"):
         for name in re.findall(r"`([\w./-]+\.(?:md|json|py))`", read(f)):
-            if name not in ELSEWHERE and not (r.root / name).exists() and not (r.root / BUILDER / name).exists():
+            if name not in ELSEWHERE and not (r.root / name).exists() and not (name in IN_THE_BUILDER and (r.root / BUILDER / name).exists()):
                 yield f"{f} names `{name}`, which is not here"
-    free = json.loads(read("free-ai.json") or "{}")
+    try:
+        free = json.loads(read("free-ai.json"))
+    except ValueError:
+        free = {}
+    for x in free_ai.problems(free):                       # the rules with which every kit reads this list
+        yield f"free-ai.json: {x}"
     if free.get("tested") and free.get("updated", "") < max(free["tested"].values()):
         yield "free-ai.json: 'updated' is older than the newest test in it"
     for f in r.files:
@@ -140,7 +158,7 @@ def online(root):
             except Exception as e:
                 yield f"{h['id']} is called available, but it has no release ({getattr(e, 'code', type(e).__name__)})"
     seen = {u.rstrip(".,;:*)") for f in r.text_files() if not f.startswith(BUILDER) and f not in ("tools/course.py", "free-ai.json") for u in check.URL.findall(r.read(f))}
-    seen |= {p["key_page"] for p in json.loads(r.read("free-ai.json"))["providers"]}
+    seen |= {p["key_page"] if "key_page" in p else "https://missing.invalid" for p in json.loads(r.read("free-ai.json"))["providers"]}
     for u in sorted(seen):
         try:
             urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (link check)"}), timeout=20).close()
@@ -159,13 +177,15 @@ def edit(f, a, b):
 
 
 FAULTS = {
+    "an entry without a field": edit("courses.json", '"lesson":', '"lessen":'),
+    "a service without a free model": edit("free-ai.json", '"free_models": [', '"free_models": [], "was": ['),
     "a missing file": lambda root: (root / "TEACHING.md").unlink(),
     "a status that is not true": edit("courses.json", '"status": "planned", "class": false', '"status": "preparing", "class": false'),
     "a third group":  edit("courses.json", '"wave": 2', '"wave": 3'),
     "a circle": edit("courses.json", '"before": ["error-checking"]', '"before": ["verify-a-meta-analysis"]'),
     "planned but used": edit("courses.json", '"status": "planned", "class": false', '"status": "planned", "class": true'),
     "a file that is not here": edit("README.md", "`TEACHING.md`", "`TEACHING-GONE.md`"),
-    "a list with an old date": edit("free-ai.json", '"updated": "2026', '"updated": "2025'),
+    "a list with an old date": edit("free-ai.json", '"updated": "20', '"updated": "19'),
     "an old table": edit("courses.json", "Many analysts", "Very many analysts"),
     "an unknown earlier hackathon": edit("courses.json", '["error-checking"]', '["gone"]'),
     "a plan with an unknown hackathon": edit("TEACHING.md", "| Build a simulation |", "| Build a rocket |"),

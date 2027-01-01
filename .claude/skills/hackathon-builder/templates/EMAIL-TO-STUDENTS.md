@@ -22,7 +22,7 @@ In our next hackathon, **{{TITLE}}**, your team will:
 
 **Accounts:** <!-- which account, and the route without one -->
 
-**What to bring:** a charged laptop (Windows or Mac). With a tablet, a Chromebook, or a laptop where installing fails, use the course Codespace (the walkthrough shows how).
+**What to bring:** a charged laptop (Windows or Mac). With a tablet or a Chromebook, or when installing fails, tell me before the class: you can work with a neighbour.
 
 **Your data:** <!-- what is stored where; what the hand-in contains; nothing personal into the AI -->
 

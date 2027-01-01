@@ -10,7 +10,7 @@ time for the talk at the end. As a rule: one hackathon fills one session of thre
 ## Two plans for today
 **One lesson (50 minutes).** *Regression to the mean*. Learners need a laptop with Python; who has none works with a neighbour or follows on paper.
 
-**One afternoon (3 hours).** *Many analysts*. Learners need a laptop with R and Python, and an idea of what an average and a 95% confidence interval are, and everybody ends with one picture.
+**One afternoon (3 hours).** *Many analysts*. Learners need a laptop with R and Python (about 2 hours and 40 minutes of work, and a break), and an idea of what an average and a 95% confidence interval are, and everybody ends with one picture.
 
 ## Two plans for later
 These need hackathons that are still being made ready. They show where the course is going.

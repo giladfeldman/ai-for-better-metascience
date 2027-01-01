@@ -1,0 +1,5 @@
+{
+ "name": "ai-for-better-metascience",
+ "version": "1.0.4",
+ "learner_docs": ["README.md", "TEACHING.md"]
+}

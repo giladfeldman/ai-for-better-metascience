@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ".claude/skills/hackathon-builder"
 FILES = ["README.md", "TEACHING.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "THIRD-PARTY.md", "TODO.md", "CHANGELOG.md", "CITATION.cff", "LICENSE",
-         "courses.json", "free-ai.json", ".github/ISSUE_TEMPLATE/hackathon.yml", ".github/ISSUE_TEMPLATE/problem.yml", ".github/ISSUE_TEMPLATE/idea.yml",
+         "courses.json", "tools/check.json", "free-ai.json", ".github/ISSUE_TEMPLATE/hackathon.yml", ".github/ISSUE_TEMPLATE/problem.yml", ".github/ISSUE_TEMPLATE/idea.yml",
          *(f".claude/skills/course-{k}/SKILL.md" for k in ("review", "qa", "cleanup", "deploy")),
          *(f"{BUILDER}/{f}" for f in ("SKILL.md", "STANDARDS.md", "LESSONS.md", "scripts/new_public_repo.py", "public/tools/check.py", "slides/template.pptx", "engine/guide.py"))]
 SITES = {"scirenity.com", "orcid.org", "github.com", "raw.githubusercontent.com", "opencode.ai", "cran.r-project.org", "cloud.r-project.org", "doi.org", "docs.astral.sh", "astral.sh", "www.gnu.org"}
@@ -132,6 +132,10 @@ def problems(root):
         yield f"free-ai.json: {x}"
     if free.get("tested") and free.get("updated", "") < max(free["tested"].values()):
         yield "free-ai.json: 'updated' is older than the newest test in it"
+    numbers = {f: (re.search(pattern, read(f), re.M) or [0, "none"])[1] for f, pattern in
+               (("tools/check.json", r'"version": "([\d.]+)"'), ("CITATION.cff", r'^version: "?([\d.]+)'), ("CHANGELOG.md", r"^## ([\d.]+)"))}
+    if len(set(numbers.values())) > 1:
+        yield "different version numbers: " + ", ".join(f"{f} {n}" for f, n in numbers.items())
     for f in r.files:
         if re.search(r"~/\.claude/skills|_shared/", read(f)) and f != "tools/course.py" and Path(f).suffix in (".md", ".py") and not f.endswith(("public/tools/check.py", "tests/test_public.py")):
             yield f"{f} uses something outside this repository"
@@ -177,6 +181,7 @@ def edit(f, a, b):
 
 
 FAULTS = {
+    "two version numbers": edit("CITATION.cff", "\nversion: 1.", "\nversion: 9."),
     "an entry without a field": edit("courses.json", '"lesson":', '"lessen":'),
     "a service without a free model": edit("free-ai.json", '"free_models": [', '"free_models": [], "was": ['),
     "a missing file": lambda root: (root / "TEACHING.md").unlink(),

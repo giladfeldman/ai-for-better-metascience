@@ -1,5 +1,8 @@
 # Changes
 
+## 1.1.1 (2027-01-02)
+In the builder, two lessons from the first release on fresh computers and from a real site online: test without the keys of your own computer (L34), and never guess an address (L35).
+
 ## 1.1.0 (2027-01-01)
 Four more hackathons can be downloaded: *Error-checking*, *Publication bias*, *AI superpowers* and *Research website*. There is now a plan for a week with what is ready. Whoever contributes
 also allows the author to license the part commercially, as the README offers (`CONTRIBUTING.md`). In the builder: answers to *Check yourself* stand at the end of a guide, and four new lessons (L30 to L33).
